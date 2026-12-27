@@ -107,6 +107,8 @@ export function App() {
       return;
     }
     localStorage.setItem("tg_token", data.token);
+    setEmail("");
+    setPassword("");
     setToken(data.token);
   }
 
@@ -232,6 +234,18 @@ export function App() {
             onClick={() => {
               localStorage.removeItem("tg_token");
               setToken("");
+              setUser(null);
+              setEmail("");
+              setPassword("");
+              setAuthError("");
+              setCart({ items: [], total_amount: 0, eta_minutes: 0 });
+              setActiveOrder(null);
+              setMessages([
+                {
+                  role: "assistant",
+                  content: "Hi! I'm Genie. Tell me what you're craving, your budget, or any spice/time preferences.",
+                },
+              ]);
             }}
           >
             Logout
